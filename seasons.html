@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>All Seasons · Crazyjs</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="seasons-page">
+    <main class="seasons-shell">
+      <a class="seasons-back" href="./index.html">← Back to episodes</a>
+      <header class="seasons-hero">
+        <p class="eyebrow">The complete collection</p>
+        <h1>Crazyjs</h1>
+        <p>Every experiment, challenge, and wonderfully questionable idea, organized by season.</p>
+      </header>
+      <nav class="season-tabs" id="season-tabs" aria-label="Choose a season"></nav>
+      <section class="season-panel">
+        <div class="season-panel-heading">
+          <h2 id="season-title">Season 1</h2>
+        </div>
+        <div class="season-grid" id="season-grid"></div>
+      </section>
+    </main>
+    <script>
+      const thumbnailFor = (season, episode) => `https://picsum.photos/seed/crazyjs-${season}-${episode}-${Math.random().toString(36).slice(2)}/640/360`;
+      const titles = ['The Unplanned Experiment', 'A Very Serious Challenge', 'Two Js, One Idea', 'The Long Way Around', 'Nobody Read the Instructions', 'The Great Detour', 'A Little Bit Unhinged', 'The One That Got Away'];
+      const tabs = document.querySelector('#season-tabs');
+      const grid = document.querySelector('#season-grid');
+      const seasonTitle = document.querySelector('#season-title');
+      function renderSeason(season) {
+        seasonTitle.textContent = `Season ${season}`;
+        const seasonImages = Array.from({ length: 8 }, (_, index) => thumbnailFor(season, index + 1));
+        document.body.style.setProperty('--season-background', `url("${seasonImages[Math.floor(Math.random() * seasonImages.length)]}")`);
+        grid.innerHTML = Array.from({ length: 8 }, (_, index) => {
+          const title = titles[(index + season - 1) % titles.length];
+          const image = seasonImages[index];
+          return `<a class="season-card" href="./video.html?title=${encodeURIComponent(title)}&description=${encodeURIComponent(`Season ${season}, Episode ${index + 1}: another completely unpredictable Crazyjs adventure.`)}&video=https%3A%2F%2Fmedia.w3.org%2F2010%2F05%2Fsintel%2Ftrailer.mp4"><div class="season-thumb"><img src="${image}" alt="${title}" /></div><span><b>${index + 1}.</b> ${title}</span></a>`;
+        }).join('');
+        document.querySelectorAll('.season-tab').forEach((tab) => tab.classList.toggle('active', Number(tab.dataset.season) === season));
+      }
+      for (let season = 1; season <= 6; season += 1) {
+        const tab = document.createElement('button');
+        tab.className = 'season-tab';
+        tab.dataset.season = season;
+        tab.textContent = `Season ${season}`;
+        tab.addEventListener('click', () => renderSeason(season));
+        tabs.appendChild(tab);
+      }
+      renderSeason(1);
+    </script>
+  </body>
+</html>
