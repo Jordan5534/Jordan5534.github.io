@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#070b18" />
+    <title>Crazyjs: Valortine Productions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="loader" id="loader" aria-label="Loading Crazyjs">
+      <img
+        class="loader-art"
+        src="./assets/channel-art.png"
+        alt="Crazyjs"
+      />
+      <div class="loader-shade"></div>
+      <svg
+        class="loader-border"
+        viewBox="0 0 100 100"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id="loader-neon" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#147cff" />
+            <stop offset="48%" stop-color="#55c6ff" />
+            <stop offset="100%" stop-color="#ffe05b" />
+          </linearGradient>
+        </defs>
+        <rect
+          x="1"
+          y="33.5"
+          width="98"
+          height="38.5"
+          rx="4"
+          pathLength="1000"
+        />
+      </svg>
+      <div class="loader-line" aria-hidden="true"><i></i></div>
+    </div>
+
+    <main class="site-shell" id="site-shell" aria-hidden="true">
+      <nav class="topbar">
+        <a class="brand" href="#top" aria-label="Crazyjs home"
+          ><strong>Crazyjs</strong></a
+        >
+        <div class="nav-links">
+          <a class="active" href="#top">Home</a>
+          <a href="#shows">Shows</a>
+          <a href="#latest">Latest</a>
+          <a href="#about">About</a>
+        </div>
+        <div class="nav-actions">
+          <label class="search" aria-label="Search videos"
+            ><span>⌕</span
+            ><input id="search" type="search" placeholder="Search videos"
+          /></label>
+        </div>
+      </nav>
+
+      <section class="hero" id="top">
+        <div class="hero-art" aria-label="Crazyjs channel artwork">
+          <img
+            src="./assets/channel-art.png"
+            alt="Crazyjs channel artwork"
+          />
+        </div>
+      </section>
+
+      <section class="content" id="shows">
+        <div class="rail" id="featured-rail"></div>
+        <div class="rail" id="latest-rail"></div>
+        <div class="rail" id="classic-rail"></div>
+      </section>
+
+      <section class="about" id="about">
+        <div>
+          <p class="eyebrow">Meet the channel</p>
+          <h3>Every episode is a new kind of crazy.</h3>
+          <p>
+            From backyard experiments to impossible challenges, Crazyjs
+            brings the whole crew along for the ride. New videos, old favorites,
+            and plenty of surprises are waiting.
+          </p>
+        </div>
+        <a
+          class="button primary"
+          href="https://www.youtube.com/@Valortine"
+          target="_blank"
+          rel="noreferrer"
+          >Visit the channel <span>↗</span></a
+        >
+      </section>
+      <footer>
+        <span class="brand"><strong>Crazyjs</strong></span
+        ><span>“Life is pain, Highness. Anyone who says differently is selling something.” — Westley</span><span>© 2026 Crazyjs</span>
+      </footer>
+    </main>
+    <script src="./app.js"></script>
+  </body>
+</html>
