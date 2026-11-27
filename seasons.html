@@ -8,7 +8,7 @@
   </head>
   <body class="seasons-page">
     <main class="seasons-shell">
-      <a class="seasons-back" href="./index.html">← Back to episodes</a>
+      <a class="seasons-back" href="./index.html">← Back</a>
       <header class="seasons-hero">
         <p class="eyebrow">The complete collection</p>
         <h1>Crazyjs</h1>
@@ -25,17 +25,60 @@
     <script>
       const thumbnailFor = (season, episode) => `https://picsum.photos/seed/crazyjs-${season}-${episode}-${Math.random().toString(36).slice(2)}/640/360`;
       const titles = ['The Unplanned Experiment', 'A Very Serious Challenge', 'Two Js, One Idea', 'The Long Way Around', 'Nobody Read the Instructions', 'The Great Detour', 'A Little Bit Unhinged', 'The One That Got Away'];
+      const seasonOneEpisodes = [
+        { title: 'How to make a obby roblox (tutorial)', youtubeId: 'IPSbAQU2X3c' },
+        { title: 'Epic minigames with my bro!', youtubeId: '2by3Qm_gjwg' },
+        { title: 'Future tycoon! -With my bro!', youtubeId: 'nOk9jX8MkVU' },
+        { title: 'PLAYING A OBBY IN ROBLOX WITH MY BRO(NEW OUTRO/INTRO)!', youtubeId: 'hEY0WtyuHWA' },
+        { title: 'Happy wheels! - 1# (SWORD THROW?)', youtubeId: 'rN6BstN5fvY' },
+        { title: 'Happy Wheels - #2 (SANTAS DEAD!)', youtubeId: '_Bl1wCLILzQ' },
+        { title: "CSGO 1V1 - (IM GONNA WIN ;(!)", youtubeId: 'OU4ZEJJ7QSY' },
+        { title: 'SAMPLING DESSERTS!! | SOUR SKITTLES!', youtubeId: 'GOpPTzQl3CU' },
+        { title: 'Punch Out Gameplay# Not bad... I guess...', youtubeId: '9Ymct6SX1Kg' },
+        { title: 'Bean Boozled - The Epic Finale! | Crazyjs', youtubeId: 'pJk9uvWPGTc' },
+      ];
+      const seasonTwoEpisodes = [
+        { title: 'Bee Swarm Simulator | #1 - (Wow, New Game!)', youtubeId: '9rQD2X_2h_E' },
+        { title: 'Bee Swarm Simulator | #2 - (Figuring Out The Game!)', youtubeId: 'lVIT8y90cAg' },
+        { title: 'Guessing Candy with my Bro! | Crazyjs', youtubeId: 'DIW7DiCkl_I' },
+        { title: '(Roblox) TNT RUSH!!!', youtubeId: 'xNBbSMNNrCg' },
+        { title: 'Would you rather | The Worst Would You Rather Questions', youtubeId: 'zxsDjkXRvhA' },
+        { title: 'The Grinch Obby | (Took WAYYY too long!)', youtubeId: 'UDKsRwpyIeM' },
+        { title: 'We built a Lego tower, and a Lego Nintendo Switch!', youtubeId: 'zXTI-UudD9M' },
+        { title: 'Fortnite | Gameplay With GingerBread Man/Merry Marauder!', youtubeId: 'onSOd9zY_18' },
+        { title: "We're going into this haunted mansion! | Fortnite", youtubeId: 'fXmnvQnEMLU' },
+        { title: '(Roblox) The Floor is Lava!', youtubeId: 'l8p2z5TXgoA' },
+        { title: '(Roblox) Adventure Simulator!', youtubeId: 'eHlVPloGxaQ' },
+        { title: 'Blast from the Past! | Crazyjs', youtubeId: 'HrEUIeeAPKo' },
+      ];
+      let playlistEpisodes = {
+        1: seasonOneEpisodes,
+        2: seasonTwoEpisodes,
+      };
       const tabs = document.querySelector('#season-tabs');
       const grid = document.querySelector('#season-grid');
       const seasonTitle = document.querySelector('#season-title');
       function renderSeason(season) {
         seasonTitle.textContent = `Season ${season}`;
-        const seasonImages = Array.from({ length: 8 }, (_, index) => thumbnailFor(season, index + 1));
-        document.body.style.setProperty('--season-background', `url("${seasonImages[Math.floor(Math.random() * seasonImages.length)]}")`);
-        grid.innerHTML = Array.from({ length: 8 }, (_, index) => {
-          const title = titles[(index + season - 1) % titles.length];
-          const image = seasonImages[index];
-          return `<a class="season-card" href="./video.html?title=${encodeURIComponent(title)}&description=${encodeURIComponent(`Season ${season}, Episode ${index + 1}: another completely unpredictable Crazyjs adventure.`)}&video=https%3A%2F%2Fmedia.w3.org%2F2010%2F05%2Fsintel%2Ftrailer.mp4"><div class="season-thumb"><img src="${image}" alt="${title}" /></div><span><b>${index + 1}.</b> ${title}</span></a>`;
+        const episodes = playlistEpisodes[season]
+          ? playlistEpisodes[season].map((episode) => ({
+              ...episode,
+              image: episode.image || `https://i.ytimg.com/vi/${episode.youtubeId}/hqdefault.jpg`,
+            }))
+          : Array.from({ length: 8 }, (_, index) => ({
+              title: titles[(index + season - 1) % titles.length],
+              image: thumbnailFor(season, index + 1),
+            }));
+        const background = episodes[Math.floor(Math.random() * episodes.length)].image;
+        document.body.style.setProperty('--season-background', `url("${background}")`);
+        grid.innerHTML = episodes.map((episode, index) => {
+          const description = playlistEpisodes[season]
+            ? `Season ${season}, Episode ${index + 1} from the Crazyjs Season ${season} playlist.`
+            : `Season ${season}, Episode ${index + 1}: another completely unpredictable Crazyjs adventure.`;
+          const href = episode.youtubeId
+            ? `./video.html?title=${encodeURIComponent(episode.title)}&description=${encodeURIComponent(description)}&youtube=${episode.youtubeId}&back=seasons.html`
+            : './seasons.html';
+          return `<a class="season-card" href="${href}"><div class="season-thumb"><img src="${episode.image}" alt="${episode.title}" /></div><span><b>${index + 1}.</b> ${episode.title}</span></a>`;
         }).join('');
         document.querySelectorAll('.season-tab').forEach((tab) => tab.classList.toggle('active', Number(tab.dataset.season) === season));
       }
@@ -48,6 +91,15 @@
         tabs.appendChild(tab);
       }
       renderSeason(1);
+      fetch('./videos.json', { cache: 'no-store' })
+        .then((response) => response.ok ? response.json() : Promise.reject(new Error('Video data unavailable')))
+        .then((data) => {
+          playlistEpisodes = { ...playlistEpisodes, ...data };
+          renderSeason(1);
+        })
+        .catch(() => {
+          // The embedded playlist data keeps the page usable before the first sync.
+        });
     </script>
   </body>
 </html>

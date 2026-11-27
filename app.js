@@ -4,7 +4,6 @@ const videos = [
     series: 'Season 4 · Episode 01',
     type: 'featured',
     tone: 'blue',
-    videoSrc: 'https://media.w3.org/2010/05/sintel/trailer.mp4',
   },
   {
     title: 'To Shoot a Bird',
@@ -167,21 +166,18 @@ setTimeout(keepAtTop, 0);
 setTimeout(keepAtTop, 1600);
 const artwork = './assets/channel-art.png';
 function card(video, index) {
-  const videoAttribute = video.videoSrc
-    ? ` data-video-src="${video.videoSrc}"`
-    : '';
   const externalAttribute = video.externalUrl
     ? ` data-external-url="${video.externalUrl}"`
     : '';
   const youtubeAttribute = video.youtubeId
     ? ` data-youtube-id="${video.youtubeId}"`
     : '';
-  const clickHandler = video.videoSrc || video.youtubeId
+  const clickHandler = video.youtubeId
     ? ' onclick="playCardVideo(this)"'
     : video.externalUrl
       ? ' onclick="openExternalCard(this)"'
       : '';
-  return `<article class="card" data-title="${video.title.toLowerCase()}"${videoAttribute}${externalAttribute}${youtubeAttribute}${clickHandler}><div class="thumb tone-${video.tone}"><img src="${artwork}" alt="${video.title}" loading="lazy" /></div></article>`;
+  return `<article class="card" data-title="${video.title.toLowerCase()}"${externalAttribute}${youtubeAttribute}${clickHandler}><div class="thumb tone-${video.tone}"><img src="${artwork}" alt="${video.title}" loading="lazy" /></div></article>`;
 }
 function draw() {
   ['featured', 'latest', 'classic'].forEach((type) => {
@@ -202,8 +198,6 @@ function playCardVideo(card) {
     params.set('title', 'Seeing the Hollywood sign.!!!!');
     params.set('description', 'We just had to make a video when we saw it.');
     params.set('youtube', card.dataset.youtubeId);
-  } else {
-    params.set('video', card.dataset.videoSrc);
   }
   window.location.href = `video.html?${params.toString()}`;
 }
