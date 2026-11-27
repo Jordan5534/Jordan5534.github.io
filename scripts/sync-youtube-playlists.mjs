@@ -6,6 +6,10 @@ if (!apiKey) throw new Error('Missing YOUTUBE_API_KEY GitHub secret.');
 const playlists = {
   1: 'PLSU6WIm97HcvcWUBN82Aunj-NJJR_ua7q',
   2: 'PLSU6WIm97HcsBs_jk3Y1rEk7HWcaDQRxr',
+  3: 'PLSU6WIm97HcsENXa5BAESzpiOLXnSPo2w',
+  4: 'PLSU6WIm97Hcvmv87bZuJLCDbj1o4I2IHe',
+  5: 'PLSU6WIm97HcsM_VKVlDpK2gbBgTRjfZ9m',
+  6: 'PLDcFUOknyAns',
 };
 
 async function getPlaylistEpisodes(playlistId) {
