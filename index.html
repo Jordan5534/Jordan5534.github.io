@@ -75,19 +75,31 @@
       </section>
 
       <section class="content" id="shows">
-        <div class="rail" id="featured-rail"></div>
-        <div class="rail" id="latest-rail"></div>
-        <div class="rail" id="classic-rail"></div>
+        <div class="rail-wrap">
+          <button class="archery-arrow previous" data-rail="featured-rail" data-direction="prev" aria-label="Scroll featured episodes left" onclick="scrollRail(this)"><svg viewBox="0 0 120 40" aria-hidden="true"><path class="arrow-nock" d="M9 14v12" /><path class="arrow-shaft" d="M10 20h89" /><path class="arrow-vane upper" d="M15 19C16 13 22 8 32 7C29 11 28 15 28 19H15Z" /><path class="arrow-vane lower" d="M15 21C16 27 22 32 32 33C29 29 28 25 28 21H15Z" /><path class="arrow-head" d="M96 11 113 20 96 29l5-9-5-9Z" /></svg></button>
+          <div class="rail" id="featured-rail"></div>
+          <button class="archery-arrow next" data-rail="featured-rail" data-direction="next" aria-label="Scroll featured episodes right" onclick="scrollRail(this)"><svg viewBox="0 0 120 40" aria-hidden="true"><path class="arrow-nock" d="M9 14v12" /><path class="arrow-shaft" d="M10 20h89" /><path class="arrow-vane upper" d="M15 19c1-6 7-10 16-11-3 4-4 8-4 12H15Z" /><path class="arrow-vane lower" d="M15 21c1 6 7 10 16 11-3-4-4-8-4-12H15Z" /><path class="arrow-head" d="M96 11 113 20 96 29l5-9-5-9Z" /></svg></button>
+        </div>
+        <div class="rail-wrap">
+          <button class="archery-arrow previous" data-rail="latest-rail" data-direction="prev" aria-label="Scroll latest episodes left" onclick="scrollRail(this)"><svg viewBox="0 0 120 40" aria-hidden="true"><path class="arrow-nock" d="M9 14v12" /><path class="arrow-shaft" d="M10 20h89" /><path class="arrow-vane upper" d="M15 19c1-6 7-10 16-11-3 4-4 8-4 12H15Z" /><path class="arrow-vane lower" d="M15 21c1 6 7 10 16 11-3-4-4-8-4-12H15Z" /><path class="arrow-head" d="M96 11 113 20 96 29l5-9-5-9Z" /></svg></button>
+          <div class="rail" id="latest-rail"></div>
+          <button class="archery-arrow next" data-rail="latest-rail" data-direction="next" aria-label="Scroll latest episodes right" onclick="scrollRail(this)"><svg viewBox="0 0 120 40" aria-hidden="true"><path class="arrow-nock" d="M9 14v12" /><path class="arrow-shaft" d="M10 20h89" /><path class="arrow-vane upper" d="M15 19c1-6 7-10 16-11-3 4-4 8-4 12H15Z" /><path class="arrow-vane lower" d="M15 21c1 6 7 10 16 11-3-4-4-8-4-12H15Z" /><path class="arrow-head" d="M96 11 113 20 96 29l5-9-5-9Z" /></svg></button>
+        </div>
+        <div class="rail-wrap">
+          <button class="archery-arrow previous" data-rail="classic-rail" data-direction="prev" aria-label="Scroll classic episodes left" onclick="scrollRail(this)"><svg viewBox="0 0 120 40" aria-hidden="true"><path class="arrow-nock" d="M9 14v12" /><path class="arrow-shaft" d="M10 20h89" /><path class="arrow-vane upper" d="M15 19c1-6 7-10 16-11-3 4-4 8-4 12H15Z" /><path class="arrow-vane lower" d="M15 21c1 6 7 10 16 11-3-4-4-8-4-12H15Z" /><path class="arrow-head" d="M96 11 113 20 96 29l5-9-5-9Z" /></svg></button>
+          <div class="rail" id="classic-rail"></div>
+          <button class="archery-arrow next" data-rail="classic-rail" data-direction="next" aria-label="Scroll classic episodes right" onclick="scrollRail(this)"><svg viewBox="0 0 120 40" aria-hidden="true"><path class="arrow-nock" d="M9 14v12" /><path class="arrow-shaft" d="M10 20h89" /><path class="arrow-vane upper" d="M15 19c1-6 7-10 16-11-3 4-4 8-4 12H15Z" /><path class="arrow-vane lower" d="M15 21c1 6 7 10 16 11-3-4-4-8-4-12H15Z" /><path class="arrow-head" d="M96 11 113 20 96 29l5-9-5-9Z" /></svg></button>
+        </div>
       </section>
 
       <section class="about" id="about">
         <div>
-          <p class="eyebrow">Meet the channel</p>
-          <h3>Every episode is a new kind of crazy.</h3>
+          <p class="eyebrow">Meet the series</p>
+          <h3>The Crazyjs and Valortine Productions</h3>
           <p>
-            From backyard experiments to impossible challenges, Crazyjs
-            brings the whole crew along for the ride. New videos, old favorites,
-            and plenty of surprises are waiting.
+            Starting with the first J on his little computer—Jordan. Then the
+            second J with his little camera—Jacob. Then… there wasn’t really a
+            rhyme or reason after that. Just anything and everything.
           </p>
         </div>
         <a

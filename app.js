@@ -30,6 +30,78 @@ const videos = [
     tone: 'green',
   },
   {
+    title: 'Scroll Test 01',
+    series: 'Testing card row',
+    type: 'featured',
+    tone: 'blue',
+  },
+  {
+    title: 'Scroll Test 02',
+    series: 'Testing card row',
+    type: 'featured',
+    tone: 'gold',
+  },
+  {
+    title: 'Scroll Test 03',
+    series: 'Testing card row',
+    type: 'featured',
+    tone: 'orange',
+  },
+  {
+    title: 'Scroll Test 04',
+    series: 'Testing card row',
+    type: 'featured',
+    tone: 'purple',
+  },
+  {
+    title: 'Scroll Test 05',
+    series: 'Testing card row',
+    type: 'featured',
+    tone: 'green',
+  },
+  {
+    title: 'Scroll Test 06',
+    series: 'Testing card row',
+    type: 'featured',
+    tone: 'pink',
+  },
+  {
+    title: 'Scroll Test 07',
+    series: 'Testing card row',
+    type: 'featured',
+    tone: 'cyan',
+  },
+  {
+    title: 'Scroll Test 08',
+    series: 'Testing card row',
+    type: 'featured',
+    tone: 'red',
+  },
+  {
+    title: 'Scroll Test 09',
+    series: 'Testing card row',
+    type: 'featured',
+    tone: 'yellow',
+  },
+  {
+    title: 'Scroll Test 10',
+    series: 'Testing card row',
+    type: 'featured',
+    tone: 'violet',
+  },
+  {
+    title: 'Scroll Test 11',
+    series: 'Testing card row',
+    type: 'featured',
+    tone: 'blue',
+  },
+  {
+    title: 'Scroll Test 12',
+    series: 'Testing card row',
+    type: 'featured',
+    tone: 'orange',
+  },
+  {
     title: 'Welcome to the Crazy Crew',
     series: 'New this week',
     type: 'latest',
@@ -105,6 +177,15 @@ function draw() {
   });
 }
 draw();
+document.querySelectorAll('.arrow-vane.upper').forEach((vane) => {
+  vane.setAttribute('d', 'M9 19L11 15L19 13L17 17L21 18L17 19H9Z');
+});
+document.querySelectorAll('.arrow-vane.lower').forEach((vane) => {
+  vane.setAttribute('d', 'M9 21L11 25L19 27L17 23L21 22L17 21H9Z');
+});
+document.querySelectorAll('.arrow-shaft').forEach((shaft) => {
+  shaft.setAttribute('d', 'M16 20H95');
+});
 const search = document.querySelector('#search');
 search.addEventListener('input', (e) => {
   const query = e.target.value.toLowerCase().trim();
@@ -112,15 +193,48 @@ search.addEventListener('input', (e) => {
     .querySelectorAll('.card')
     .forEach((c) => (c.hidden = query && !c.dataset.title.includes(query)));
 });
-document.querySelectorAll('.circle').forEach((button) =>
-  button.addEventListener('click', () => {
-    const rail = button.closest('.section-heading').nextElementSibling;
-    rail.scrollBy({
-      left: button.dataset.direction === 'next' ? 500 : -500,
-      behavior: 'smooth',
-    });
-  }),
-);
+function updateArrowState(rail) {
+  const wrap = rail.closest('.rail-wrap');
+  const previous = wrap.querySelector('.previous');
+  const next = wrap.querySelector('.next');
+  const maxScroll = rail.scrollWidth - rail.clientWidth;
+  previous.hidden = rail.scrollLeft <= 1;
+  next.hidden = maxScroll <= 1 || rail.scrollLeft >= maxScroll - 1;
+}
+function scrollRail(button) {
+  const rail = document.querySelector(`#${button.dataset.rail}`);
+  const distance = Math.max(rail.clientWidth * 0.82, 500);
+  const direction = button.dataset.direction === 'next' ? 1 : -1;
+  const maxScroll = rail.scrollWidth - rail.clientWidth;
+  const start = rail.scrollLeft;
+  const target = Math.max(0, Math.min(maxScroll, start + distance * direction));
+  const duration = 720;
+  const startedAt = performance.now();
+
+  if (rail.__scrollAnimation) clearInterval(rail.__scrollAnimation);
+
+  const animate = (now) => {
+    const progress = Math.min(1, (now - startedAt) / duration);
+    const eased = progress < 0.5
+      ? 4 * progress * progress * progress
+      : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+    rail.scrollLeft = start + (target - start) * eased;
+    updateArrowState(rail);
+    if (progress >= 1) {
+      clearInterval(rail.__scrollAnimation);
+      rail.__scrollAnimation = null;
+    }
+  };
+
+  rail.__scrollAnimation = setInterval(() => animate(performance.now()), 16);
+  animate(performance.now());
+}
+window.scrollRail = scrollRail;
+document.querySelectorAll('.rail').forEach((rail) => {
+  updateArrowState(rail);
+  rail.addEventListener('scroll', () => updateArrowState(rail));
+});
+window.addEventListener('resize', () => document.querySelectorAll('.rail').forEach(updateArrowState));
 const started = performance.now();
 const reveal = () => {
   const remaining = Math.max(0, 1450 - (performance.now() - started));
