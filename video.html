@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Crazyjs Video</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="video-page">
+    <main class="video-detail" id="video-detail">
+      <div class="video-detail-backdrop" aria-hidden="true"></div>
+      <div class="video-detail-shade" aria-hidden="true"></div>
+      <a class="video-detail-back" href="./index.html">← Back to episodes</a>
+      <section class="video-detail-content" aria-label="Video details">
+        <p class="eyebrow">Crazyjs episode</p>
+        <h1 id="video-title">The 2nd Addition</h1>
+        <p id="video-description">Jordan puts his little computer to work while the crew turns one simple idea into a completely unpredictable experiment.</p>
+        <button class="video-play-button" id="video-play" type="button">▶ <span>Play video</span></button>
+        <div class="video-player" id="video-player" hidden>
+          <button class="video-player-back" id="video-player-back" type="button">← Back</button>
+          <div class="video-controls" id="video-controls">
+            <button id="video-toggle" type="button">▶</button>
+            <div class="volume-control">
+              <button id="volume-toggle" type="button" aria-label="Mute video"><span class="volume-face-crop"><img class="volume-face" src="./assets/volume-max.png" alt="" /></span></button>
+              <input id="volume-range" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume" />
+            </div>
+            <input id="video-progress" type="range" min="0" max="100" value="0" aria-label="Video progress" />
+          </div>
+        </div>
+      </section>
+    </main>
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      const title = params.get('title') || 'The 2nd Addition';
+      const description = params.get('description') || 'Jordan puts his little computer to work while the crew turns one simple idea into a completely unpredictable experiment.';
+      const source = params.get('video') || 'https://media.w3.org/2010/05/sintel/trailer.mp4';
+      let backButtonTimer;
+      const playerArea = document.querySelector('#video-player');
+      const backButton = document.querySelector('#video-player-back');
+      const getVolumeFace = (volume, muted) => {
+        if (muted || volume <= 0) return './assets/volume-no.png';
+        if (volume < 0.35) return './assets/volume-little.png';
+        if (volume < 0.75) return './assets/volume-lotta.png';
+        return './assets/volume-max.png';
+      };
+      const updateVolumeFace = (button, volume, muted) => {
+        button.querySelector('.volume-face').src = getVolumeFace(volume, muted);
+      };
+      const resetBackButtonTimer = () => {
+        backButton.hidden = false;
+        document.querySelector('#video-controls').hidden = false;
+        clearTimeout(backButtonTimer);
+        if (!playerArea.hidden) {
+          backButtonTimer = setTimeout(() => {
+            backButton.hidden = true;
+            document.querySelector('#video-controls').hidden = true;
+          }, 3000);
+        }
+      };
+      ['mousemove', 'keydown', 'touchstart', 'click'].forEach((eventName) => {
+        playerArea.addEventListener(eventName, resetBackButtonTimer);
+      });
+      document.title = `${title} · Crazyjs`;
+      document.querySelector('#video-title').textContent = title;
+      document.querySelector('#video-description').textContent = description;
+      document.querySelector('#video-play').addEventListener('click', () => {
+        const player = document.createElement('video');
+        player.src = source;
+        player.controls = false;
+        player.autoplay = true;
+        player.playsInline = true;
+        player.preload = 'metadata';
+        player.muted = false;
+        player.volume = 1;
+        playerArea.append(player);
+        playerArea.hidden = false;
+        document.querySelector('#video-play').hidden = true;
+        const toggle = document.querySelector('#video-toggle');
+        const volumeToggle = document.querySelector('#volume-toggle');
+        const volumeRange = document.querySelector('#volume-range');
+        const progress = document.querySelector('#video-progress');
+        updateVolumeFace(volumeToggle, player.volume, player.muted);
+        const controls = document.querySelector('#video-controls');
+        controls.hidden = false;
+        toggle.textContent = '❚❚';
+        player.addEventListener('timeupdate', () => {
+          progress.value = player.duration ? (player.currentTime / player.duration) * 100 : 0;
+        });
+        player.addEventListener('play', () => { toggle.textContent = '❚❚'; });
+        player.addEventListener('pause', () => { toggle.textContent = '▶'; });
+        toggle.onclick = () => (player.paused ? player.play() : player.pause());
+        player.addEventListener('click', () => {
+          player.paused ? player.play() : player.pause();
+        });
+        volumeToggle.onclick = () => {
+          if (player.muted || player.volume === 0) {
+            player.muted = false;
+            player.volume = Number(volumeRange.value) || 1;
+          } else {
+            player.muted = true;
+          }
+          updateVolumeFace(volumeToggle, player.volume, player.muted);
+          volumeToggle.setAttribute('aria-label', player.muted ? 'Unmute video' : 'Mute video');
+        };
+        volumeRange.oninput = () => {
+          player.volume = Number(volumeRange.value);
+          player.muted = player.volume === 0;
+          updateVolumeFace(volumeToggle, player.volume, player.muted);
+          volumeToggle.setAttribute('aria-label', player.muted ? 'Unmute video' : 'Mute video');
+        };
+        progress.oninput = () => {
+          if (player.duration) player.currentTime = (progress.value / 100) * player.duration;
+        };
+        resetBackButtonTimer();
+        player.play().catch(() => {});
+      });
+      backButton.addEventListener('click', () => {
+        const player = playerArea.querySelector('video');
+        player?.pause();
+        player?.remove();
+        playerArea.hidden = true;
+        document.querySelector('#video-controls').hidden = true;
+        document.querySelector('#video-progress').value = 0;
+        clearTimeout(backButtonTimer);
+        backButton.hidden = false;
+        document.querySelector('#video-play').hidden = false;
+      });
+    </script>
+  </body>
+</html>

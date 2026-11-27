@@ -4,6 +4,7 @@ const videos = [
     series: 'Season 4 · Episode 01',
     type: 'featured',
     tone: 'blue',
+    videoSrc: 'https://media.w3.org/2010/05/sintel/trailer.mp4',
   },
   {
     title: 'To Shoot a Bird',
@@ -165,7 +166,11 @@ setTimeout(keepAtTop, 0);
 setTimeout(keepAtTop, 1600);
 const artwork = './assets/channel-art.png';
 function card(video, index) {
-  return `<article class="card" data-title="${video.title.toLowerCase()}"><div class="thumb tone-${video.tone}"><img src="${artwork}" alt="${video.title}" loading="lazy" /></div></article>`;
+  const videoAttribute = video.videoSrc
+    ? ` data-video-src="${video.videoSrc}"`
+    : '';
+  const clickHandler = video.videoSrc ? ' onclick="playCardVideo(this)"' : '';
+  return `<article class="card" data-title="${video.title.toLowerCase()}"${videoAttribute}${clickHandler}><div class="thumb tone-${video.tone}"><img src="${artwork}" alt="${video.title}" loading="lazy" /></div></article>`;
 }
 function draw() {
   ['featured', 'latest', 'classic'].forEach((type) => {
@@ -177,6 +182,15 @@ function draw() {
   });
 }
 draw();
+function playCardVideo(card) {
+  const params = new URLSearchParams({
+    title: 'The 2nd Addition',
+    description: 'Jordan puts his little computer to work while the crew turns one simple idea into a completely unpredictable experiment.',
+    video: card.dataset.videoSrc,
+  });
+  window.location.href = `video.html?${params.toString()}`;
+}
+window.playCardVideo = playCardVideo;
 document.querySelectorAll('.arrow-vane.upper').forEach((vane) => {
   vane.setAttribute('d', 'M9 19L11 15L19 13L17 17L21 18L17 19H9Z');
 });
@@ -215,9 +229,10 @@ function scrollRail(button) {
 
   const animate = (now) => {
     const progress = Math.min(1, (now - startedAt) / duration);
-    const eased = progress < 0.5
-      ? 4 * progress * progress * progress
-      : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+    const eased =
+      progress < 0.5
+        ? 4 * progress * progress * progress
+        : 1 - Math.pow(-2 * progress + 2, 3) / 2;
     rail.scrollLeft = start + (target - start) * eased;
     updateArrowState(rail);
     if (progress >= 1) {
@@ -234,7 +249,9 @@ document.querySelectorAll('.rail').forEach((rail) => {
   updateArrowState(rail);
   rail.addEventListener('scroll', () => updateArrowState(rail));
 });
-window.addEventListener('resize', () => document.querySelectorAll('.rail').forEach(updateArrowState));
+window.addEventListener('resize', () =>
+  document.querySelectorAll('.rail').forEach(updateArrowState),
+);
 const started = performance.now();
 const reveal = () => {
   const remaining = Math.max(0, 1450 - (performance.now() - started));
@@ -245,6 +262,10 @@ const reveal = () => {
     document.querySelector('#site-shell').setAttribute('aria-hidden', 'false');
     setTimeout(() => {
       loader.style.visibility = 'hidden';
+      const content = document.querySelector('.content');
+      content.style.setProperty('transition', 'none', 'important');
+      content.style.setProperty('opacity', '1', 'important');
+      content.style.setProperty('transform', 'translateY(0)', 'important');
     }, 1250);
   }, remaining);
 };
