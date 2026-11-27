@@ -638,6 +638,14 @@ input {
   border-radius: 0;
 }
 
+.video-player iframe {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  border: 0;
+  background: #000;
+}
+
 .video-player-back {
   position: fixed;
   z-index: 11;

@@ -103,10 +103,11 @@ const videos = [
     tone: 'orange',
   },
   {
-    title: 'Welcome to the Crazy Crew',
+    title: 'Seeing the Hollywood sign .!!!!',
     series: 'New this week',
     type: 'latest',
     tone: 'pink',
+    youtubeId: 'SgDc1hoW1fE',
   },
   {
     title: 'Can We Actually Build This?',
@@ -169,8 +170,18 @@ function card(video, index) {
   const videoAttribute = video.videoSrc
     ? ` data-video-src="${video.videoSrc}"`
     : '';
-  const clickHandler = video.videoSrc ? ' onclick="playCardVideo(this)"' : '';
-  return `<article class="card" data-title="${video.title.toLowerCase()}"${videoAttribute}${clickHandler}><div class="thumb tone-${video.tone}"><img src="${artwork}" alt="${video.title}" loading="lazy" /></div></article>`;
+  const externalAttribute = video.externalUrl
+    ? ` data-external-url="${video.externalUrl}"`
+    : '';
+  const youtubeAttribute = video.youtubeId
+    ? ` data-youtube-id="${video.youtubeId}"`
+    : '';
+  const clickHandler = video.videoSrc || video.youtubeId
+    ? ' onclick="playCardVideo(this)"'
+    : video.externalUrl
+      ? ' onclick="openExternalCard(this)"'
+      : '';
+  return `<article class="card" data-title="${video.title.toLowerCase()}"${videoAttribute}${externalAttribute}${youtubeAttribute}${clickHandler}><div class="thumb tone-${video.tone}"><img src="${artwork}" alt="${video.title}" loading="lazy" /></div></article>`;
 }
 function draw() {
   ['featured', 'latest', 'classic'].forEach((type) => {
@@ -186,11 +197,21 @@ function playCardVideo(card) {
   const params = new URLSearchParams({
     title: 'The 2nd Addition',
     description: 'Jordan puts his little computer to work while the crew turns one simple idea into a completely unpredictable experiment.',
-    video: card.dataset.videoSrc,
   });
+  if (card.dataset.youtubeId) {
+    params.set('title', 'Seeing the Hollywood sign.!!!!');
+    params.set('description', 'We just had to make a video when we saw it.');
+    params.set('youtube', card.dataset.youtubeId);
+  } else {
+    params.set('video', card.dataset.videoSrc);
+  }
   window.location.href = `video.html?${params.toString()}`;
 }
 window.playCardVideo = playCardVideo;
+function openExternalCard(card) {
+  window.open(card.dataset.externalUrl, '_blank', 'noopener,noreferrer');
+}
+window.openExternalCard = openExternalCard;
 document.querySelectorAll('.arrow-vane.upper').forEach((vane) => {
   vane.setAttribute('d', 'M9 19L11 15L19 13L17 17L21 18L17 19H9Z');
 });

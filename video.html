@@ -34,6 +34,7 @@
       const title = params.get('title') || 'The 2nd Addition';
       const description = params.get('description') || 'Jordan puts his little computer to work while the crew turns one simple idea into a completely unpredictable experiment.';
       const source = params.get('video') || 'https://media.w3.org/2010/05/sintel/trailer.mp4';
+      const youtubeId = params.get('youtube');
       let backButtonTimer;
       const playerArea = document.querySelector('#video-player');
       const backButton = document.querySelector('#video-player-back');
@@ -48,12 +49,12 @@
       };
       const resetBackButtonTimer = () => {
         backButton.hidden = false;
-        document.querySelector('#video-controls').hidden = false;
+        document.querySelector('#video-controls').hidden = Boolean(youtubeId);
         clearTimeout(backButtonTimer);
         if (!playerArea.hidden) {
           backButtonTimer = setTimeout(() => {
             backButton.hidden = true;
-            document.querySelector('#video-controls').hidden = true;
+          document.querySelector('#video-controls').hidden = true;
           }, 3000);
         }
       };
@@ -64,6 +65,19 @@
       document.querySelector('#video-title').textContent = title;
       document.querySelector('#video-description').textContent = description;
       document.querySelector('#video-play').addEventListener('click', () => {
+        if (youtubeId) {
+          const iframe = document.createElement('iframe');
+          iframe.src = `https://www.youtube.com/embed/${encodeURIComponent(youtubeId)}?autoplay=1&rel=0&modestbranding=1`;
+          iframe.title = title;
+          iframe.allow = 'autoplay; encrypted-media; picture-in-picture';
+          iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+          iframe.allowFullscreen = true;
+          playerArea.append(iframe);
+          playerArea.hidden = false;
+          document.querySelector('#video-play').hidden = true;
+          resetBackButtonTimer();
+          return;
+        }
         const player = document.createElement('video');
         player.src = source;
         player.controls = false;
@@ -118,6 +132,7 @@
         const player = playerArea.querySelector('video');
         player?.pause();
         player?.remove();
+        playerArea.querySelector('iframe')?.remove();
         playerArea.hidden = true;
         document.querySelector('#video-controls').hidden = true;
         document.querySelector('#video-progress').value = 0;
