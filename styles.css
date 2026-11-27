@@ -4,6 +4,7 @@
   --white: #f8f9ff;
   --blue: #3188ff;
   --purple: #7960ff;
+  --hero-height: clamp(560px, 48vw, 720px);
 }
 
 * {
@@ -40,8 +41,7 @@ input {
   background: #050813;
   overflow: hidden;
   transition:
-    height 1.25s cubic-bezier(0.22, 1, 0.36, 1),
-    visibility 0s linear 1.25s;
+    height 1.25s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: height;
 }
 .loader.is-hidden {
@@ -49,7 +49,7 @@ input {
   height: min(560px, 100vh);
   -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 48%, rgba(0, 0, 0, .86) 68%, rgba(0, 0, 0, .48) 84%, transparent 100%);
   mask-image: linear-gradient(180deg, #000 0%, #000 48%, rgba(0, 0, 0, .86) 68%, rgba(0, 0, 0, .48) 84%, transparent 100%);
-  visibility: hidden;
+  visibility: visible;
   pointer-events: none;
 }
 .loader-art {
@@ -57,6 +57,7 @@ input {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   opacity: 0.7;
   filter: saturate(1.15);
 }
@@ -325,6 +326,14 @@ input {
   position: relative;
   z-index: 2;
   padding: 0 5vw 50px;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .55s ease, transform .55s ease;
+}
+.site-shell.ready .content {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 1.25s;
 }
 .section-heading {
   display: flex;
@@ -547,6 +556,83 @@ footer .brand {
   }
   .hero-copy h2 {
     font-size: 3.2rem;
+  }
+}
+
+/* Fluid sizing keeps the artwork and episode rails balanced across viewport sizes. */
+.hero {
+  height: var(--hero-height);
+  min-height: var(--hero-height);
+}
+.loader.is-hidden {
+  height: min(var(--hero-height), 100vh);
+}
+.content {
+  max-width: 1600px;
+  padding-inline: clamp(20px, 5vw, 88px);
+}
+.rail {
+  grid-auto-columns: clamp(220px, 22vw, 360px);
+}
+.thumb {
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+.about {
+  margin-inline: clamp(20px, 5vw, 88px);
+  padding: clamp(28px, 5vw, 72px);
+}
+footer {
+  padding-inline: clamp(20px, 5vw, 88px);
+}
+
+@media (max-width: 800px) {
+  :root {
+    --hero-height: min(540px, 56.35vw);
+  }
+  .rail {
+    grid-auto-columns: 75%;
+  }
+  .thumb {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (min-width: 1600px) {
+  .topbar {
+    padding-inline: max(5vw, calc((100vw - 1600px) / 2));
+  }
+}
+
+@media (min-width: 2000px) {
+  :root {
+    --hero-height: clamp(720px, 40vw, 900px);
+  }
+  .content {
+    max-width: 1900px;
+  }
+  .rail {
+    grid-auto-columns: clamp(340px, 18vw, 460px);
+  }
+  .about {
+    max-width: 1900px;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .topbar {
+    padding-inline: 16px;
+  }
+  .content {
+    padding-inline: 16px;
+  }
+  .about {
+    margin-inline: 16px;
+    padding: 24px 20px;
+  }
+  footer {
+    padding-inline: 16px;
   }
 }
 

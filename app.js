@@ -125,9 +125,13 @@ const started = performance.now();
 const reveal = () => {
   const remaining = Math.max(0, 1450 - (performance.now() - started));
   setTimeout(() => {
-    document.querySelector('#loader').classList.add('is-hidden');
+    const loader = document.querySelector('#loader');
+    loader.classList.add('is-hidden');
     document.querySelector('#site-shell').classList.add('ready');
     document.querySelector('#site-shell').setAttribute('aria-hidden', 'false');
+    setTimeout(() => {
+      loader.style.visibility = 'hidden';
+    }, 1250);
   }, remaining);
 };
 
@@ -147,5 +151,5 @@ const imageLoads = imageSources.map(
       image.src = source;
     }),
 );
-const safetyTimeout = new Promise((resolve) => setTimeout(resolve, 12000));
-Promise.race([Promise.all(imageLoads), safetyTimeout]).then(reveal);
+// Start the loader exit first; the episode rows fade in immediately after it clears.
+setTimeout(reveal, 0);
