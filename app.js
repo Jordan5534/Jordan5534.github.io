@@ -215,57 +215,6 @@ document.querySelectorAll('.arrow-vane.lower').forEach((vane) => {
 document.querySelectorAll('.arrow-shaft').forEach((shaft) => {
   shaft.setAttribute('d', 'M16 20H95');
 });
-const search = document.querySelector('#search');
-const searchResults = document.querySelector('#search-results');
-let channelVideos = [];
-let channelVideosPromise;
-
-const escapeHtml = (value) => String(value).replace(/[&<>'"]/g, (character) => ({
-  '&': '&amp;',
-  '<': '&lt;',
-  '>': '&gt;',
-  "'": '&#39;',
-  '"': '&quot;',
-}[character]));
-
-function renderSearchResults(query) {
-  if (!query) {
-    searchResults.hidden = true;
-    searchResults.innerHTML = '';
-    return;
-  }
-  const matches = channelVideos
-    .filter((video) => String(video.title || '').toLowerCase().includes(query));
-  searchResults.hidden = false;
-  searchResults.innerHTML = matches.length
-    ? matches.map((video) => {
-      const image = video.image || `https://i.ytimg.com/vi/${encodeURIComponent(video.youtubeId)}/hqdefault.jpg`;
-      return `<a class="search-result" href="./video.html?title=${encodeURIComponent(video.title)}&youtube=${encodeURIComponent(video.youtubeId)}&autoplay=1&back=index.html"><img src="${escapeHtml(image)}" alt="" /><span>${escapeHtml(video.title)}</span></a>`;
-    }).join('')
-    : '<p class="search-empty">No videos found</p>';
-}
-
-search.addEventListener('input', (e) => {
-  const query = e.target.value.toLowerCase().trim();
-  loadChannelVideos().then(() => renderSearchResults(query));
-});
-function loadChannelVideos() {
-  if (channelVideosPromise) return channelVideosPromise;
-  channelVideosPromise = fetch('./channel-videos.json?catalog=latest', { cache: 'no-store' })
-    .then((response) => response.ok ? response.json() : Promise.reject(new Error('Channel video data unavailable')))
-    .catch(() => fetch('./videos.json', { cache: 'no-store' }))
-    .then((response) => response.ok ? response.json() : Promise.reject(new Error('Video data unavailable')))
-    .then((data) => {
-      channelVideos = Array.isArray(data) ? data : Object.values(data).flat();
-      return channelVideos;
-    })
-    .catch(() => {
-      channelVideos = videos.filter((video) => video.youtubeId);
-      return channelVideos;
-    });
-  return channelVideosPromise;
-}
-loadChannelVideos().then(() => renderSearchResults(search.value.toLowerCase().trim()));
 function updateArrowState(rail) {
   const wrap = rail.closest('.rail-wrap');
   const previous = wrap.querySelector('.previous');
