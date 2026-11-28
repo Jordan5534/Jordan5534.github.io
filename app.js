@@ -218,6 +218,7 @@ document.querySelectorAll('.arrow-shaft').forEach((shaft) => {
 const search = document.querySelector('#search');
 const searchResults = document.querySelector('#search-results');
 let channelVideos = [];
+let channelVideosPromise;
 
 const escapeHtml = (value) => String(value).replace(/[&<>'"]/g, (character) => ({
   '&': '&amp;',
@@ -234,8 +235,7 @@ function renderSearchResults(query) {
     return;
   }
   const matches = channelVideos
-    .filter((video) => video.title.toLowerCase().includes(query))
-    .slice(0, 12);
+    .filter((video) => String(video.title || '').toLowerCase().includes(query));
   searchResults.hidden = false;
   searchResults.innerHTML = matches.length
     ? matches.map((video) => {
@@ -247,20 +247,25 @@ function renderSearchResults(query) {
 
 search.addEventListener('input', (e) => {
   const query = e.target.value.toLowerCase().trim();
-  renderSearchResults(query);
+  loadChannelVideos().then(() => renderSearchResults(query));
 });
-fetch('./channel-videos.json', { cache: 'no-store' })
-  .then((response) => response.ok ? response.json() : Promise.reject(new Error('Channel video data unavailable')))
-  .catch(() => fetch('./videos.json', { cache: 'no-store' }))
-  .then((response) => response.ok ? response.json() : Promise.reject(new Error('Video data unavailable')))
-  .then((data) => {
-    channelVideos = Array.isArray(data) ? data : Object.values(data).flat();
-    renderSearchResults(search.value.toLowerCase().trim());
-  })
-  .catch(() => {
-    channelVideos = videos.filter((video) => video.youtubeId);
-    renderSearchResults(search.value.toLowerCase().trim());
-  });
+function loadChannelVideos() {
+  if (channelVideosPromise) return channelVideosPromise;
+  channelVideosPromise = fetch('./channel-videos.json?catalog=latest', { cache: 'no-store' })
+    .then((response) => response.ok ? response.json() : Promise.reject(new Error('Channel video data unavailable')))
+    .catch(() => fetch('./videos.json', { cache: 'no-store' }))
+    .then((response) => response.ok ? response.json() : Promise.reject(new Error('Video data unavailable')))
+    .then((data) => {
+      channelVideos = Array.isArray(data) ? data : Object.values(data).flat();
+      return channelVideos;
+    })
+    .catch(() => {
+      channelVideos = videos.filter((video) => video.youtubeId);
+      return channelVideos;
+    });
+  return channelVideosPromise;
+}
+loadChannelVideos().then(() => renderSearchResults(search.value.toLowerCase().trim()));
 function updateArrowState(rail) {
   const wrap = rail.closest('.rail-wrap');
   const previous = wrap.querySelector('.previous');
