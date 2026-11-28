@@ -14,19 +14,37 @@
       <section class="video-detail-content" aria-label="Video details">
         <p class="eyebrow">Crazyjs episode</p>
         <h1 id="video-title">The 2nd Addition</h1>
-        <p id="video-description">Jordan puts his little computer to work while the crew turns one simple idea into a completely unpredictable experiment.</p>
-        <button class="video-play-button" id="video-play" type="button">▶ <span>Play video</span></button>
+        <p id="video-description">
+          Jordan puts his little computer to work while the crew turns one
+          simple idea into a completely unpredictable experiment.
+        </p>
+        <button class="video-play-button" id="video-play" type="button">
+          ▶ <span>Play video</span>
+        </button>
         <div class="video-player" id="video-player" hidden>
-          <button class="video-player-back" id="video-player-back" type="button">← Back</button>
+          <button
+            class="video-player-back"
+            id="video-player-back"
+            type="button"
+          >
+            ← Back
+          </button>
         </div>
       </section>
     </main>
     <script>
       const params = new URLSearchParams(window.location.search);
       const title = params.get('title') || 'The 2nd Addition';
-      const description = params.get('description') || 'Jordan puts his little computer to work while the crew turns one simple idea into a completely unpredictable experiment.';
+      const description =
+        params.get('description') ||
+        'Jordan puts his little computer to work while the crew turns one simple idea into a completely unpredictable experiment.';
       const youtubeId = params.get('youtube');
-      const returnPage = params.get('back') === 'seasons.html' ? './seasons.html' : './index.html';
+      const shouldAutoplay = params.get('autoplay') === '1';
+      const season = Number(params.get('season'));
+      const returnPage =
+        params.get('back') === 'seasons.html'
+          ? (Number.isInteger(season) && season >= 1 && season <= 6 ? `./seasons.html?season=${season}` : './seasons.html')
+          : './index.html';
       const detailBackdrop = document.querySelector('.video-detail-backdrop');
       let backButtonTimer;
       const playerArea = document.querySelector('#video-player');
@@ -50,7 +68,7 @@
       if (youtubeId) {
         detailBackdrop.style.backgroundImage = `url("https://i.ytimg.com/vi/${encodeURIComponent(youtubeId)}/maxresdefault.jpg"), url("https://i.ytimg.com/vi/${encodeURIComponent(youtubeId)}/hqdefault.jpg")`;
       }
-      document.querySelector('#video-play').addEventListener('click', () => {
+      const playVideo = () => {
         if (youtubeId) {
           const iframe = document.createElement('iframe');
           iframe.src = `https://www.youtube.com/embed/${encodeURIComponent(youtubeId)}?autoplay=1&rel=0&modestbranding=1`;
@@ -62,16 +80,15 @@
           playerArea.hidden = false;
           document.querySelector('#video-play').hidden = true;
           resetBackButtonTimer();
-          return;
         }
-      });
+      };
+      document
+        .querySelector('#video-play')
+        .addEventListener('click', playVideo);
       backButton.addEventListener('click', () => {
-        playerArea.querySelector('iframe')?.remove();
-        playerArea.hidden = true;
-        clearTimeout(backButtonTimer);
-        backButton.hidden = false;
-        document.querySelector('#video-play').hidden = false;
+        window.location.href = returnPage;
       });
+      if (shouldAutoplay && youtubeId) playVideo();
     </script>
   </body>
 </html>

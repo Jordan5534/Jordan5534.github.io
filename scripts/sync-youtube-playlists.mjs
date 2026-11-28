@@ -11,6 +11,7 @@ const playlists = {
   5: 'PLSU6WIm97HcsM_VKVlDpK2gbBgTRjfZ9m',
   6: 'PLDcFUOknyAns',
 };
+const channelUploadsPlaylistId = 'UUSYHW56nACsVK0LET3EdA1Q';
 
 async function getPlaylistEpisodes(playlistId) {
   const episodes = [];
@@ -49,3 +50,6 @@ for (const [season, playlistId] of Object.entries(playlists)) {
   current[season] = await getPlaylistEpisodes(playlistId);
 }
 await writeFile('videos.json', `${JSON.stringify(current, null, 2)}\n`);
+
+const channelVideos = await getPlaylistEpisodes(channelUploadsPlaylistId);
+await writeFile('channel-videos.json', `${JSON.stringify(channelVideos, null, 2)}\n`);

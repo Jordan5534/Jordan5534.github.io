@@ -216,12 +216,51 @@ document.querySelectorAll('.arrow-shaft').forEach((shaft) => {
   shaft.setAttribute('d', 'M16 20H95');
 });
 const search = document.querySelector('#search');
+const searchResults = document.querySelector('#search-results');
+let channelVideos = [];
+
+const escapeHtml = (value) => String(value).replace(/[&<>'"]/g, (character) => ({
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  "'": '&#39;',
+  '"': '&quot;',
+}[character]));
+
+function renderSearchResults(query) {
+  if (!query) {
+    searchResults.hidden = true;
+    searchResults.innerHTML = '';
+    return;
+  }
+  const matches = channelVideos
+    .filter((video) => video.title.toLowerCase().includes(query))
+    .slice(0, 12);
+  searchResults.hidden = false;
+  searchResults.innerHTML = matches.length
+    ? matches.map((video) => {
+      const image = video.image || `https://i.ytimg.com/vi/${encodeURIComponent(video.youtubeId)}/hqdefault.jpg`;
+      return `<a class="search-result" href="./video.html?title=${encodeURIComponent(video.title)}&youtube=${encodeURIComponent(video.youtubeId)}&autoplay=1&back=index.html"><img src="${escapeHtml(image)}" alt="" /><span>${escapeHtml(video.title)}</span></a>`;
+    }).join('')
+    : '<p class="search-empty">No videos found</p>';
+}
+
 search.addEventListener('input', (e) => {
   const query = e.target.value.toLowerCase().trim();
-  document
-    .querySelectorAll('.card')
-    .forEach((c) => (c.hidden = query && !c.dataset.title.includes(query)));
+  renderSearchResults(query);
 });
+fetch('./channel-videos.json', { cache: 'no-store' })
+  .then((response) => response.ok ? response.json() : Promise.reject(new Error('Channel video data unavailable')))
+  .catch(() => fetch('./videos.json', { cache: 'no-store' }))
+  .then((response) => response.ok ? response.json() : Promise.reject(new Error('Video data unavailable')))
+  .then((data) => {
+    channelVideos = Array.isArray(data) ? data : Object.values(data).flat();
+    renderSearchResults(search.value.toLowerCase().trim());
+  })
+  .catch(() => {
+    channelVideos = videos.filter((video) => video.youtubeId);
+    renderSearchResults(search.value.toLowerCase().trim());
+  });
 function updateArrowState(rail) {
   const wrap = rail.closest('.rail-wrap');
   const previous = wrap.querySelector('.previous');

@@ -57,10 +57,13 @@
           <a href="#about">About</a>
         </div>
         <div class="nav-actions">
-          <label class="search" aria-label="Search videos"
-            ><span>⌕</span
-            ><input id="search" type="search" placeholder="Search videos"
-          /></label>
+          <div class="search-wrap">
+            <label class="search" aria-label="Search videos"
+              ><span>⌕</span
+              ><input id="search" type="search" placeholder="Search videos"
+            /></label>
+            <div id="search-results" class="search-results" hidden aria-live="polite"></div>
+          </div>
         </div>
       </nav>
 

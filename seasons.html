@@ -61,10 +61,10 @@
       function renderSeason(season) {
         seasonTitle.textContent = `Season ${season}`;
         const episodes = playlistEpisodes[season]
-          ? playlistEpisodes[season].map((episode) => ({
+          ? playlistEpisodes[season].map((episode, index) => ({
               ...episode,
-              image: season === 1
-                ? `./season1-background/ep${playlistEpisodes[season].indexOf(episode) + 1}.png`
+              image: season >= 1 && season <= 4
+                ? `./season${season}-background/ep${index + 1}.png`
                 : episode.image || `https://i.ytimg.com/vi/${episode.youtubeId}/hqdefault.jpg`,
             }))
           : Array.from({ length: 8 }, (_, index) => ({
@@ -78,7 +78,7 @@
             ? `Season ${season}, Episode ${index + 1} from the Crazyjs Season ${season} playlist.`
             : `Season ${season}, Episode ${index + 1}: another completely unpredictable Crazyjs adventure.`;
           const href = episode.youtubeId
-            ? `./video.html?title=${encodeURIComponent(episode.title)}&description=${encodeURIComponent(description)}&youtube=${episode.youtubeId}&back=seasons.html`
+            ? `./video.html?title=${encodeURIComponent(episode.title)}&description=${encodeURIComponent(description)}&youtube=${episode.youtubeId}&autoplay=1&season=${season}&back=seasons.html`
             : './seasons.html';
           return `<a class="season-card" href="${href}"><div class="season-thumb"><img src="${episode.image}" alt="${episode.title}" /></div><span><b>${index + 1}.</b> ${episode.title}</span></a>`;
         }).join('');
@@ -92,12 +92,14 @@
         tab.addEventListener('click', () => renderSeason(season));
         tabs.appendChild(tab);
       }
-      renderSeason(1);
+      const requestedSeason = Number(new URLSearchParams(window.location.search).get('season'));
+      const initialSeason = Number.isInteger(requestedSeason) && requestedSeason >= 1 && requestedSeason <= 6 ? requestedSeason : 1;
+      renderSeason(initialSeason);
       fetch('./videos.json', { cache: 'no-store' })
         .then((response) => response.ok ? response.json() : Promise.reject(new Error('Video data unavailable')))
         .then((data) => {
           playlistEpisodes = { ...playlistEpisodes, ...data };
-          renderSeason(1);
+          renderSeason(initialSeason);
         })
         .catch(() => {
           // The embedded playlist data keeps the page usable before the first sync.
