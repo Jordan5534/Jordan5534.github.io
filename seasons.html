@@ -26,16 +26,16 @@
       const thumbnailFor = (season, episode) => `https://picsum.photos/seed/crazyjs-${season}-${episode}-${Math.random().toString(36).slice(2)}/640/360`;
       const titles = ['The Unplanned Experiment', 'A Very Serious Challenge', 'Two Js, One Idea', 'The Long Way Around', 'Nobody Read the Instructions', 'The Great Detour', 'A Little Bit Unhinged', 'The One That Got Away'];
       const seasonOneEpisodes = [
-        { title: 'How to make a obby roblox (tutorial)', youtubeId: 'IPSbAQU2X3c' },
-        { title: 'Epic minigames with my bro!', youtubeId: '2by3Qm_gjwg' },
-        { title: 'Future tycoon! -With my bro!', youtubeId: 'nOk9jX8MkVU' },
-        { title: 'PLAYING A OBBY IN ROBLOX WITH MY BRO(NEW OUTRO/INTRO)!', youtubeId: 'hEY0WtyuHWA' },
-        { title: 'Happy wheels! - 1# (SWORD THROW?)', youtubeId: 'rN6BstN5fvY' },
-        { title: 'Happy Wheels - #2 (SANTAS DEAD!)', youtubeId: '_Bl1wCLILzQ' },
-        { title: "CSGO 1V1 - (IM GONNA WIN ;(!)", youtubeId: 'OU4ZEJJ7QSY' },
-        { title: 'SAMPLING DESSERTS!! | SOUR SKITTLES!', youtubeId: 'GOpPTzQl3CU' },
-        { title: 'Punch Out Gameplay# Not bad... I guess...', youtubeId: '9Ymct6SX1Kg' },
-        { title: 'Bean Boozled - The Epic Finale! | Crazyjs', youtubeId: 'pJk9uvWPGTc' },
+        { title: 'How to make a obby roblox (tutorial)', youtubeId: 'IPSbAQU2X3c', image: './season1-background/ep1.png' },
+        { title: 'Epic minigames with my bro!', youtubeId: '2by3Qm_gjwg', image: './season1-background/ep2.png' },
+        { title: 'Future tycoon! -With my bro!', youtubeId: 'nOk9jX8MkVU', image: './season1-background/ep3.png' },
+        { title: 'PLAYING A OBBY IN ROBLOX WITH MY BRO(NEW OUTRO/INTRO)!', youtubeId: 'hEY0WtyuHWA', image: './season1-background/ep4.png' },
+        { title: 'Happy wheels! - 1# (SWORD THROW?)', youtubeId: 'rN6BstN5fvY', image: './season1-background/ep5.png' },
+        { title: 'Happy Wheels - #2 (SANTAS DEAD!)', youtubeId: '_Bl1wCLILzQ', image: './season1-background/ep6.png' },
+        { title: "CSGO 1V1 - (IM GONNA WIN ;(!)", youtubeId: 'OU4ZEJJ7QSY', image: './season1-background/ep7.png' },
+        { title: 'SAMPLING DESSERTS!! | SOUR SKITTLES!', youtubeId: 'GOpPTzQl3CU', image: './season1-background/ep8.png' },
+        { title: 'Punch Out Gameplay# Not bad... I guess...', youtubeId: '9Ymct6SX1Kg', image: './season1-background/ep9.png' },
+        { title: 'Bean Boozled - The Epic Finale! | Crazyjs', youtubeId: 'pJk9uvWPGTc', image: './season1-background/ep10.png' },
       ];
       const seasonTwoEpisodes = [
         { title: 'Bee Swarm Simulator | #1 - (Wow, New Game!)', youtubeId: '9rQD2X_2h_E' },
@@ -63,7 +63,9 @@
         const episodes = playlistEpisodes[season]
           ? playlistEpisodes[season].map((episode) => ({
               ...episode,
-              image: episode.image || `https://i.ytimg.com/vi/${episode.youtubeId}/hqdefault.jpg`,
+              image: season === 1
+                ? `./season1-background/ep${playlistEpisodes[season].indexOf(episode) + 1}.png`
+                : episode.image || `https://i.ytimg.com/vi/${episode.youtubeId}/hqdefault.jpg`,
             }))
           : Array.from({ length: 8 }, (_, index) => ({
               title: titles[(index + season - 1) % titles.length],
