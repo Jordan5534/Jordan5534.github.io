@@ -542,17 +542,20 @@ input {
 
 .video-page {
   min-height: 100vh;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   background: #050813;
 }
 
 .video-detail {
   position: relative;
-  min-height: 100vh;
-  display: grid;
-  align-items: end;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding-top: 100px;
   isolation: isolate;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .video-detail-backdrop,
@@ -583,14 +586,16 @@ input {
 
 .video-detail-content {
   width: min(620px, 90vw);
-  margin: 0 5vw 10vh;
+  margin: auto 5vw 10vh;
   color: #fff;
 }
 
 .video-detail-content h1 {
   margin: 12px 0 18px;
-  font-size: clamp(42px, 7vw, 92px);
-  line-height: .95;
+  max-width: 100%;
+  font-size: clamp(38px, 6vw, 76px);
+  line-height: 1.02;
+  overflow-wrap: anywhere;
 }
 
 .video-detail-content > p:not(.eyebrow) {
