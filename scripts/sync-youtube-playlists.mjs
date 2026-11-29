@@ -13,6 +13,41 @@ const playlists = {
 };
 const channelUploadsPlaylistId = 'UUSYHW56nACsVK0LET3EdA1Q';
 
+function formatDuration(isoDuration) {
+  const match = isoDuration.match(/^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/);
+  if (!match) return '';
+  const hours = Number(match[1] || 0);
+  const minutes = Number(match[2] || 0);
+  const seconds = Number(match[3] || 0);
+  const totalSeconds = hours * 3600 + minutes * 60 + seconds;
+  if (!totalSeconds) return '0:00';
+  const displaySeconds = String(totalSeconds % 60).padStart(2, '0');
+  const totalMinutes = Math.floor(totalSeconds / 60);
+  if (hours || totalMinutes >= 60) {
+    return `${Math.floor(totalMinutes / 60)}:${String(totalMinutes % 60).padStart(2, '0')}:${displaySeconds}`;
+  }
+  return `${totalMinutes}:${displaySeconds}`;
+}
+
+async function getVideoDurations(videoIds) {
+  const durations = new Map();
+  for (let index = 0; index < videoIds.length; index += 50) {
+    const url = new URL('https://www.googleapis.com/youtube/v3/videos');
+    url.search = new URLSearchParams({
+      part: 'contentDetails',
+      id: videoIds.slice(index, index + 50).join(','),
+      key: apiKey,
+    });
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`YouTube duration request failed: ${response.status} ${await response.text()}`);
+    const data = await response.json();
+    for (const item of data.items ?? []) {
+      durations.set(item.id, formatDuration(item.contentDetails?.duration || ''));
+    }
+  }
+  return durations;
+}
+
 async function getPlaylistEpisodes(playlistId) {
   const episodes = [];
   let pageToken = '';
@@ -42,7 +77,11 @@ async function getPlaylistEpisodes(playlistId) {
     pageToken = data.nextPageToken || '';
   } while (pageToken);
 
-  return episodes;
+  const durations = await getVideoDurations(episodes.map((episode) => episode.youtubeId));
+  return episodes.map((episode) => ({
+    ...episode,
+    duration: durations.get(episode.youtubeId) || '',
+  }));
 }
 
 const current = JSON.parse(await readFile('videos.json', 'utf8'));

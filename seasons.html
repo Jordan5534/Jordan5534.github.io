@@ -63,7 +63,7 @@
         const episodes = playlistEpisodes[season]
           ? playlistEpisodes[season].map((episode, index) => ({
               ...episode,
-              image: season >= 1 && season <= 4
+              image: season >= 1 && season <= 6
                 ? `./season${season}-background/ep${index + 1}.png`
                 : episode.image || `https://i.ytimg.com/vi/${episode.youtubeId}/hqdefault.jpg`,
             }))
@@ -80,7 +80,8 @@
           const href = episode.youtubeId
             ? `./video.html?title=${encodeURIComponent(episode.title)}&description=${encodeURIComponent(description)}&youtube=${episode.youtubeId}&autoplay=1&season=${season}&back=seasons.html`
             : './seasons.html';
-          return `<a class="season-card" href="${href}"><div class="season-thumb"><img src="${episode.image}" alt="${episode.title}" /></div><span><b>${index + 1}.</b> ${episode.title}</span></a>`;
+          const duration = episode.duration ? `<time class="season-duration">${episode.duration}</time>` : '';
+          return `<a class="season-card" href="${href}"><div class="season-thumb"><img src="${episode.image}" alt="${episode.title}" />${duration}</div><span><b>${index + 1}.</b> ${episode.title}</span></a>`;
         }).join('');
         document.querySelectorAll('.season-tab').forEach((tab) => tab.classList.toggle('active', Number(tab.dataset.season) === season));
       }
