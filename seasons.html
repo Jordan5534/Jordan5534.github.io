@@ -12,7 +12,7 @@
       <header class="seasons-hero">
         <p class="eyebrow">The complete collection</p>
         <h1>Crazyjs</h1>
-        <p>Every experiment, challenge, and wonderfully questionable idea, organized by season.</p>
+        <p id="season-description">Every experiment, challenge, and wonderfully questionable idea, organized by season.</p>
       </header>
       <nav class="season-tabs" id="season-tabs" aria-label="Choose a season"></nav>
       <section class="season-panel">
@@ -21,6 +21,11 @@
         </div>
         <div class="season-grid" id="season-grid"></div>
       </section>
+      <footer class="seasons-footer">
+        <span class="brand"><strong>Crazyjs</strong></span>
+        <span>"Somehow... Some form of art... That could silence a bird..." -Westley.</span>
+        <span>© 2026 Crazyjs</span>
+      </footer>
     </main>
     <script>
       const thumbnailFor = (season, episode) => `https://picsum.photos/seed/crazyjs-${season}-${episode}-${Math.random().toString(36).slice(2)}/640/360`;
@@ -58,8 +63,22 @@
       const tabs = document.querySelector('#season-tabs');
       const grid = document.querySelector('#season-grid');
       const seasonTitle = document.querySelector('#season-title');
+      const seasonDescription = document.querySelector('#season-description');
       function renderSeason(season) {
         seasonTitle.textContent = `Season ${season}`;
+        seasonDescription.textContent = season === 1
+          ? 'Dive into the beginning of the Crazyjs... and how sucky we were.'
+          : season === 2
+            ? 'Jump into season 2 with more real life videos and more sophisticated videos...'
+            : season === 3
+              ? 'Season 3, Jacob comes back after 2 years and Jordan making his appearances... and the beginning of Valortine.'
+              : season === 4
+                ? 'Dive into season 4, where Jacob learns how to edit, and Jordan learns how to shoot and be king of funny...(not really).'
+                : season === 5
+                  ? 'Welcome to season 5 with a new beginning, and where things get a LOT crazier.'
+                  : season === 6
+                    ? 'Season 6 of the Crazyjs. The season of redemptions.'
+                    : 'Every experiment, challenge, and wonderfully questionable idea, organized by season.';
         const episodes = playlistEpisodes[season]
           ? playlistEpisodes[season].map((episode, index) => ({
               ...episode,
