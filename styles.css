@@ -325,6 +325,12 @@ input {
 .rail-wrap + .section-heading {
   margin-top: 58px;
 }
+.seasons-button + .section-heading {
+  margin-top: 58px;
+}
+.section-heading + .rail-wrap + .section-heading {
+  margin-top: 58px;
+}
 .section-heading h3 {
   font:
     600 25px 'Space Grotesk',

@@ -15,6 +15,8 @@ const channelUploadsPlaylistId = 'UUSYHW56nACsVK0LET3EdA1Q';
 const ephemeralPlaylistId = 'PLWdBxlQMYUk8';
 const montagePlaylistId = 'PLSU6WIm97Hcv0KfgEB_CQTdp_kUGVc3Xv';
 const valortineClassicsPlaylistId = 'PLSU6WIm97HcvNRdBoAAwieki2dtevojQL';
+const biagPlaylistId = 'PLSU6WIm97HctMDoEaWPaeUx-Fx4LGLLSV';
+const tbtsPlaylistId = 'PLSU6WIm97HcuN51PwlLIEf3DU6DSte1Ry';
 
 function formatDuration(isoDuration) {
   const match = isoDuration.match(/^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/);
@@ -104,3 +106,9 @@ await writeFile('montage-videos.json', `${JSON.stringify(montageVideos, null, 2)
 
 const valortineClassicsVideos = await getPlaylistEpisodes(valortineClassicsPlaylistId);
 await writeFile('valortine-classics-videos.json', `${JSON.stringify(valortineClassicsVideos, null, 2)}\n`);
+
+const biagVideos = await getPlaylistEpisodes(biagPlaylistId);
+await writeFile('biag-videos.json', `${JSON.stringify(biagVideos, null, 2)}\n`);
+
+const tbtsVideos = await getPlaylistEpisodes(tbtsPlaylistId);
+await writeFile('tbts-videos.json', `${JSON.stringify(tbtsVideos, null, 2)}\n`);

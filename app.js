@@ -214,6 +214,8 @@ function loadRandomPlaylist(fileName, railId) {
 loadRandomPlaylist('ephemeral-videos.json', 'latest-rail');
 loadRandomPlaylist('montage-videos.json', 'classic-rail');
 loadRandomPlaylist('valortine-classics-videos.json', 'valortine-classics-rail');
+loadRandomPlaylist('biag-videos.json', 'biag-rail');
+loadRandomPlaylist('tbts-videos.json', 'tbts-rail');
 function playCardVideo(card) {
   const params = new URLSearchParams({
     title: 'The 2nd Addition',
