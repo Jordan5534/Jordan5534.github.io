@@ -12,6 +12,7 @@ const playlists = {
   6: 'PLDcFUOknyAns',
 };
 const channelUploadsPlaylistId = 'UUSYHW56nACsVK0LET3EdA1Q';
+const ephemeralPlaylistId = 'PLWdBxlQMYUk8';
 
 function formatDuration(isoDuration) {
   const match = isoDuration.match(/^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/);
@@ -92,3 +93,6 @@ await writeFile('videos.json', `${JSON.stringify(current, null, 2)}\n`);
 
 const channelVideos = await getPlaylistEpisodes(channelUploadsPlaylistId);
 await writeFile('channel-videos.json', `${JSON.stringify(channelVideos, null, 2)}\n`);
+
+const ephemeralVideos = await getPlaylistEpisodes(ephemeralPlaylistId);
+await writeFile('ephemeral-videos.json', `${JSON.stringify(ephemeralVideos, null, 2)}\n`);

@@ -177,7 +177,9 @@ function card(video, index) {
     : video.externalUrl
       ? ' onclick="openExternalCard(this)"'
       : '';
-  return `<article class="card" data-title="${video.title.toLowerCase()}"${externalAttribute}${youtubeAttribute}${clickHandler}><div class="thumb tone-${video.tone}"><img src="${artwork}" alt="${video.title}" loading="lazy" /></div></article>`;
+  const videoTitle = encodeURIComponent(video.title);
+  const image = video.image || artwork;
+  return `<article class="card" data-title="${video.title.toLowerCase()}" data-video-title="${videoTitle}"${externalAttribute}${youtubeAttribute}${clickHandler}><div class="thumb tone-${video.tone}"><img src="${image}" alt="${video.title}" loading="lazy" /></div></article>`;
 }
 function draw() {
   ['featured', 'latest', 'classic'].forEach((type) => {
@@ -189,14 +191,27 @@ function draw() {
   });
 }
 draw();
+fetch('./ephemeral-videos.json?catalog=latest', { cache: 'no-store' })
+  .then((response) => response.ok ? response.json() : Promise.reject(new Error('Ephemeral playlist unavailable')))
+  .then((ephemeralVideos) => {
+    const randomized = [...ephemeralVideos]
+      .sort(() => Math.random() - 0.5)
+      .map((video, index) => ({ ...video, type: 'latest', tone: ['blue', 'gold', 'orange', 'purple', 'green', 'pink', 'cyan', 'red', 'yellow', 'violet'][index % 10] }));
+    const rail = document.querySelector('#latest-rail');
+    rail.innerHTML = randomized.map(card).join('');
+    updateArrowState(rail);
+  })
+  .catch(() => {
+    // Keep the built-in Ephemerals cards if the playlist data is unavailable.
+  });
 function playCardVideo(card) {
   const params = new URLSearchParams({
     title: 'The 2nd Addition',
     description: 'Jordan puts his little computer to work while the crew turns one simple idea into a completely unpredictable experiment.',
   });
   if (card.dataset.youtubeId) {
-    params.set('title', 'Seeing the Hollywood sign.!!!!');
-    params.set('description', 'We just had to make a video when we saw it.');
+    params.set('title', card.dataset.videoTitle ? decodeURIComponent(card.dataset.videoTitle) : 'Crazyjs video');
+    params.set('description', 'An ephemeral Crazyjs video.');
     params.set('youtube', card.dataset.youtubeId);
   }
   window.location.href = `video.html?${params.toString()}`;
