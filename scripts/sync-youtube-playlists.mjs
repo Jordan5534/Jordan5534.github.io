@@ -14,6 +14,7 @@ const playlists = {
 const channelUploadsPlaylistId = 'UUSYHW56nACsVK0LET3EdA1Q';
 const ephemeralPlaylistId = 'PLWdBxlQMYUk8';
 const montagePlaylistId = 'PLSU6WIm97Hcv0KfgEB_CQTdp_kUGVc3Xv';
+const valortineClassicsPlaylistId = 'PLSU6WIm97HcvNRdBoAAwieki2dtevojQL';
 
 function formatDuration(isoDuration) {
   const match = isoDuration.match(/^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/);
@@ -100,3 +101,6 @@ await writeFile('ephemeral-videos.json', `${JSON.stringify(ephemeralVideos, null
 
 const montageVideos = await getPlaylistEpisodes(montagePlaylistId);
 await writeFile('montage-videos.json', `${JSON.stringify(montageVideos, null, 2)}\n`);
+
+const valortineClassicsVideos = await getPlaylistEpisodes(valortineClassicsPlaylistId);
+await writeFile('valortine-classics-videos.json', `${JSON.stringify(valortineClassicsVideos, null, 2)}\n`);

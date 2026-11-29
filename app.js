@@ -191,6 +191,10 @@ function draw() {
   });
 }
 draw();
+const valortineClassicsHeading = [...document.querySelectorAll('.section-heading h3')]
+  .find((heading) => heading.textContent.trim() === 'Valortine Classics')?.parentElement;
+const valortineClassicsRail = document.querySelector('#valortine-classics-rail')?.parentElement;
+document.querySelector('.seasons-button')?.after(valortineClassicsHeading, valortineClassicsRail);
 const playlistTones = ['blue', 'gold', 'orange', 'purple', 'green', 'pink', 'cyan', 'red', 'yellow', 'violet'];
 function loadRandomPlaylist(fileName, railId) {
   fetch(`./${fileName}?catalog=latest`, { cache: 'no-store' })
@@ -209,6 +213,7 @@ function loadRandomPlaylist(fileName, railId) {
 }
 loadRandomPlaylist('ephemeral-videos.json', 'latest-rail');
 loadRandomPlaylist('montage-videos.json', 'classic-rail');
+loadRandomPlaylist('valortine-classics-videos.json', 'valortine-classics-rail');
 function playCardVideo(card) {
   const params = new URLSearchParams({
     title: 'The 2nd Addition',
