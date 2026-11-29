@@ -191,19 +191,24 @@ function draw() {
   });
 }
 draw();
-fetch('./ephemeral-videos.json?catalog=latest', { cache: 'no-store' })
-  .then((response) => response.ok ? response.json() : Promise.reject(new Error('Ephemeral playlist unavailable')))
-  .then((ephemeralVideos) => {
-    const randomized = [...ephemeralVideos]
+const playlistTones = ['blue', 'gold', 'orange', 'purple', 'green', 'pink', 'cyan', 'red', 'yellow', 'violet'];
+function loadRandomPlaylist(fileName, railId) {
+  fetch(`./${fileName}?catalog=latest`, { cache: 'no-store' })
+    .then((response) => response.ok ? response.json() : Promise.reject(new Error(`${fileName} unavailable`)))
+    .then((playlistVideos) => {
+      const randomized = [...playlistVideos]
       .sort(() => Math.random() - 0.5)
-      .map((video, index) => ({ ...video, type: 'latest', tone: ['blue', 'gold', 'orange', 'purple', 'green', 'pink', 'cyan', 'red', 'yellow', 'violet'][index % 10] }));
-    const rail = document.querySelector('#latest-rail');
-    rail.innerHTML = randomized.map(card).join('');
-    updateArrowState(rail);
-  })
-  .catch(() => {
-    // Keep the built-in Ephemerals cards if the playlist data is unavailable.
-  });
+      .map((video, index) => ({ ...video, type: 'playlist', tone: playlistTones[index % playlistTones.length] }));
+      const rail = document.querySelector(`#${railId}`);
+      rail.innerHTML = randomized.map(card).join('');
+      updateArrowState(rail);
+    })
+    .catch(() => {
+      // Keep the built-in cards if the playlist data is unavailable.
+    });
+}
+loadRandomPlaylist('ephemeral-videos.json', 'latest-rail');
+loadRandomPlaylist('montage-videos.json', 'classic-rail');
 function playCardVideo(card) {
   const params = new URLSearchParams({
     title: 'The 2nd Addition',
@@ -211,7 +216,7 @@ function playCardVideo(card) {
   });
   if (card.dataset.youtubeId) {
     params.set('title', card.dataset.videoTitle ? decodeURIComponent(card.dataset.videoTitle) : 'Crazyjs video');
-    params.set('description', 'An ephemeral Crazyjs video.');
+    params.set('description', 'A Crazyjs video.');
     params.set('youtube', card.dataset.youtubeId);
   }
   window.location.href = `video.html?${params.toString()}`;
